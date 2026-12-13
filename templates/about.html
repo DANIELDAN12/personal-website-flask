@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="http://127.0.0.1:5000/static/style(a).css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>about</title>
+    
+<nav>
+    <ul>
+        <li class =nav-item-1><a href="http://127.0.0.1:5000/hobby">興趣</a></li>
+        <li class="nav-item-2"><a href="http://127.0.0.1:5000/experience">學經歷</a></li>
+        <li class="nav-item-3"><a href="http://127.0.0.1:5000/contact">聯絡我</a></li>
+    </ul>
+</nav>
+<script>
+$(document).ready(function(){
+    particlesJS('background-animation',{
+      particles: {
+      number: {
+      value: 100, 
+      density: {
+        enable: true,
+        value_area: 800 
+      }
+    },
+    color: {
+      value: '#FFA500' 
+    },
+    shape: {
+      type: 'circle', 
+      stroke: {
+        width: 0,
+        color: '#000000'
+      },
+      polygon:{
+        nb_sides: 5 
+      }
+    },
+    opacity:{
+      value: 0.3, 
+      random: false,
+      anim:{
+        enable: false,
+        speed: 1,
+        opacity_min: 0.1,
+        sync: false
+      }
+    },
+    size:{
+      value: 5, 
+      random: true,
+      anim:{
+        enable: false,
+        speed: 40,
+        size_min: 0.1,
+        sync: false
+      }
+    },
+    line_linked:{
+      enable: true, 
+      distance: 150, 
+      color: '#ffffff', 
+      opacity: 0.4, 
+      width: 1 
+    },
+    move:{
+      enable: true, 
+      speed: 6, 
+      direction: 'none',
+      random: false,
+      straight: false,
+      out_mode: 'out',
+      bounce: false,
+      attract: {
+        enable: false,
+        rotateX: 600,
+        rotateY: 1200
+      }
+    }
+  },
+  interactivity: {
+    detect_on: 'canvas',
+    events: {
+      onhover: {
+        enable: true,
+        mode: 'repulse'
+      },
+      onclick: {
+        enable: true,
+        mode: 'push'
+      },
+      resize: true
+    },
+    modes: {
+      grab: {
+        distance: 400,
+        line_linked: {
+          opacity: 1
+        }
+      },
+      bubble: {
+        distance: 400,
+        size: 40,
+        duration: 2,
+        opacity: 8,
+        speed: 3
+      },
+      repulse: {
+        distance: 200,
+        duration: 0.4
+      },
+      push: {
+        particles_nb: 4
+      },
+      remove: {
+        particles_nb: 2
+      }
+    }
+  },
+  retina_detect: true
+    });
+    // 獲取所有圖片元素
+    var images = $('.image-slider img');
+      var totalImages = images.length;
+      var currentIndex = 0;
+
+      // 顯示第一張圖片
+      images.eq(currentIndex).addClass('active');
+
+      // 上一張圖片按鈕點擊事件
+      $('.prev').click(function () {
+        images.eq(currentIndex).removeClass('active');
+        currentIndex = (currentIndex - 1 + totalImages) % totalImages;
+        images.eq(currentIndex).addClass('active');
+      });
+
+      // 下一張圖片按鈕點擊事件
+      $('.next').click(function () {
+        images.eq(currentIndex).removeClass('active');
+        currentIndex = (currentIndex + 1) % totalImages;
+        images.eq(currentIndex).addClass('active');
+      });
+    });
+</script>
+<script>
+</script>
+</head>
+<body>
+    <div class="container">
+    <h1>關於我</h1>
+    <div class="image-slider">
+        <img src="http://127.0.0.1:5000/static/小時候1.jpg" alt="image 1" class="active">
+        <img src="http://127.0.0.1:5000/static/小時候2.jpg" alt="image 2">
+        <img src="http://127.0.0.1:5000/static/小時候3.jpg" alt="image 3">
+            
+        <div class="prev">&#10094;</div>
+        <div class="next">&#10095;</div>
+    </div>
+    <div class="text-content">
+    <p>
+        嗨！我是簡貫丹，一位20歲的大學生，目前就讀於長庚大學的人工智慧學士學位學程。我正在攻讀我的學士學位，並專注於人工智慧領域。
+    </p>
+    <p>
+        對我來說，人工智慧是一個非常引人入勝且具有挑戰性的領域。我對機器學習、深度學習和自然語言處理等技術充滿熱情。透過學習這些領域的理論和應用，我希望能夠為未來的科技發展做出貢獻。
+    
+        除了學術方面，我也非常重視實踐和實作。我喜歡參與專案和解決實際問題，並通過動手操作來深化對概念的理解。我曾參與過一些機器學習和數據分析的專案，並透過這些實踐獲得了寶貴的經驗和技能。
+    </p>
+        此外，我也具備良好的團隊合作能力和溝通能力。我相信在團隊中合作並互相學習，可以取得更好的成果。我喜歡和來自不同背景的人一起工作，這樣可以擴大我的視野並對事物有更深入的理解。
+        除了學術和專業方面，我也喜歡閱讀。閱讀能讓我獲得新知識，讓我增廣見聞。</p>
+    <p>
+        這就是關於我的簡介！我很期待在學習和職業生涯中不斷成長，與志同道合的人一起探索人工智慧的無限可能性。如果您有任何問題或想要進一步了解我，請隨時與我聯繫。
+    </p>
+    </div>
+    </div>
+    <div id="background-animation"></div>
+</body>
+</html>

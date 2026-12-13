@@ -1,0 +1,165 @@
+body {
+    display: flex;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    background-color: #F9D5A7;
+    overflow: hidden;
+    padding-top: 200px; /* 設置 body 的上內邊距，確保內容不被導航欄擋住 */
+    overflow-y: scroll; /* 設置頁面垂直滾動 */
+}
+#background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.8); /* 設置導航欄的背景色，這裡使用了半透明的白色 */
+    z-index: 1; /* 將導航欄的堆疊順序設置為最上層，確保它在其他內容之上 */
+}
+h1{
+  position: absolute;
+  top: 0;
+  left: 10px;
+}
+nav {
+    background-color: rosybrown;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px; /* 調整導航欄的上下間距 */
+    display: flex;
+    justify-content: center;
+    z-index: 9999; /* 將導航欄提到最上層 */
+    animation: fadeIn 1.5s ease-in-out forwards;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; /* 將連結項目水平置中 */
+}
+
+nav ul li {
+    margin-right: 30px; /* 調整連結項目之間的間距 */
+    transition: background-color 0.3s ease; /* 修改為您希望的過渡時間和過渡函數 */
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px; /* 調整連結項目的字體大小 */
+}
+  .nav-item-1:hover,.nav-item-1:active {
+  background-color: #ff0000; /* 項目1的背景顏色 */
+}
+.nav-item-2:hover,.nav-item-2:active {
+  background-color: #000dff; /* 項目1的背景顏色 */
+}
+.nav-item-3:hover,.nav-item-3:active {
+  background-color: #8000ff; /* 項目1的背景顏色 */
+}
+.container{
+    max-width: 100%; 
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    height: auto;
+    background-color: rgb(213, 195, 121);
+    word-wrap: break-word;
+    box-sizing: border-box;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s ease-in-out forwards;
+    position: relative;
+}
+/*進場動態效果*/
+@keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+.text-content{
+    position: relative;
+    top: 20px;
+ }
+.photo-container {
+    width: 200px; /* 設置容器寬度 */
+    height: 200px; /* 設置容器高度 */
+    border-radius: 50%; /* 設置圓角半徑為容器寬度或高度的一半，即創建圓形形狀 */
+    overflow: hidden; /* 隱藏容器內部超出範圍的內容 */
+    display: inline-block; /* 使用彈性盒子布局 */
+    justify-content: center; /* 將內容水平置中 */
+    align-items: center; /* 將內容垂直置中 */
+    animation-delay: 0.3s;
+    
+}
+.photo-container,#contactInfo{
+    animation: fadeIn 0.5s ease-in-out forwards;
+    opacity: 0;
+}
+  
+.photo-container img {
+    width: 100%; /* 設置照片寬度為容器寬度，保持比例 */
+    height: auto; /* 根據寬度自動調整高度 */
+    display: block; /* 設置照片為塊級元素，以使其置中顯示 */
+    margin: auto;
+  }
+  #headshot {
+    width: 200px;
+    height: 200px;
+    background-color: #ccc;
+    top: 100%;
+    left: 100%;
+    z-index: 9999;
+  }
+  
+  #contactInfo {
+    display: none;
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+  .contact-item {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+  }
+  .photo-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(253, 207, 22);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none; /* 確保覆蓋層不會阻擋點擊事件 */
+  }
+  
+  .photo-container:hover::after{
+    opacity: 0.5;
+  }
+  
+  
+  
+  
+  
+  
+  

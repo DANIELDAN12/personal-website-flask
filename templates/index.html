@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>我的網頁</title>
+  <link rel="stylesheet" href="http://127.0.0.1:5000/static/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    $(document).ready(function(){
+      // 點擊自我介紹時觸發事件
+      $('header h1').click(function() {
+        $('header img').hide();
+        // 切換照片的顯示和隱藏
+        $('header img').toggle();
+
+        // 切換照片描述的顯示和隱藏
+        $('#photo-caption').toggle();
+      });
+      particlesJS('background-animation',{
+      particles: {
+      number: {
+      value: 100, // 粒子的數量
+      density: {
+        enable: true,
+        value_area: 800 // 粒子的密度（區域內每個單位的粒子數量）
+      }
+    },
+    color: {
+      value: '#FFA500' // 設定粒子的顏色
+    },
+    shape: {
+      type: 'circle', // 設定粒子的形狀為圓形
+      stroke: {
+        width: 0,
+        color: '#000000'
+      },
+      polygon:{
+        nb_sides: 5 // 多邊形的邊數
+      }
+    },
+    opacity:{
+      value: 0.5, // 粒子的不透明度
+      random: false,
+      anim:{
+        enable: false,
+        speed: 1,
+        opacity_min: 0.1,
+        sync: false
+      }
+    },
+    size:{
+      value: 5, // 粒子的大小
+      random: true,
+      anim:{
+        enable: false,
+        speed: 40,
+        size_min: 0.1,
+        sync: false
+      }
+    },
+    line_linked:{
+      enable: true, // 啟用粒子之間的連線
+      distance: 150, // 連線的距離
+      color: '#ffffff', // 連線的顏色
+      opacity: 0.4, // 連線的不透明度
+      width: 1 // 連線的寬度
+    },
+    move:{
+      enable: true, // 啟用粒子的移動效果
+      speed: 6, // 粒子的移動速度
+      direction: 'none',
+      random: false,
+      straight: false,
+      out_mode: 'out',
+      bounce: false,
+      attract: {
+        enable: false,
+        rotateX: 600,
+        rotateY: 1200
+      }
+    }
+  
+  },
+  retina_detect: true
+  });
+  $('.photo-container').addClass('animate__animated animate__fadeInLeft')
+  $('nav a').click(function(e) {
+    e.preventDefault();
+    var targetUrl = $(this).attr('href');
+
+    $('.container').css('opacity', '0');
+
+    setTimeout(function() {
+      window.location.href = targetUrl;
+    }, 500);
+  });
+})
+  </script>
+</head>
+<body>
+  <header>
+    <h1>歡迎來到我的網站<span>(點我看看)</span></h1>
+    <div class="photo-container" >
+      <img class="photo" src="http://127.0.0.1:5000/static/照片.jpg" alt="My Photo">
+    </div>
+    <p></p>
+    <nav>
+      <ul>
+        <li class="nav-item-1"><a href="http://127.0.0.1:5000/about">關於我</a></li>
+        <li class="nav-item-2"><a href="http://127.0.0.1:5000/hobby">興趣</a></li>
+        <li class="nav-item-3"><a href="http://127.0.0.1:5000/experience">學經歷</a></li>
+        <li class="nav-item-4"><a href="http://127.0.0.1:5000/contact">聯絡我</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div id="background-animation"></div>
+</body>
+</html>
+

@@ -1,5 +1,3 @@
-# personal-website-flask
-
 # Personal Website - Flask
 
 ## 專案簡介 (Overview)
